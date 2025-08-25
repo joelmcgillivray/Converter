@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="3Ha-Wu-Sve">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21679"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Temperature-->
+        <scene sceneID="lVF-Sd-DTN">
+            <objects>
+                <viewController id="5fs-aP-MS4" customClass="TemperatureViewController" customModule="Converter" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="fZK-5T-17G">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="???" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Z3q-7r-luQ">
+                                <rect key="frame" x="177.66666666666666" y="230.66666666666666" width="37.666666666666657" height="29.999999999999972"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Value" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="5lS-Li-9Xj">
+                                <rect key="frame" x="8" y="67" width="377" height="69.666666666666686"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="50"/>
+                                <textInputTraits key="textInputTraits" autocorrectionType="no" spellCheckingType="no" keyboardType="decimalPad"/>
+                                <connections>
+                                    <outlet property="delegate" destination="5fs-aP-MS4" id="vZs-iS-9lh"/>
+                                </connections>
+                            </textField>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ws0-qL-sdk">
+                                <rect key="frame" x="122" y="144.66666666666666" width="149" height="35"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Convert °C to °F"/>
+                                <connections>
+                                    <action selector="celsiusToF" destination="5fs-aP-MS4" eventType="touchUpInside" id="rbt-Q4-5S0"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gDv-jx-0hH">
+                                <rect key="frame" x="122" y="187.66666666666666" width="149" height="35"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Convert °F to °C"/>
+                                <connections>
+                                    <action selector="farToC" destination="5fs-aP-MS4" eventType="touchUpInside" id="wSE-nd-wpC"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="IeG-x9-XtE"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="5lS-Li-9Xj" firstAttribute="top" secondItem="IeG-x9-XtE" secondAttribute="top" constant="8" id="03I-lT-Kfg"/>
+                            <constraint firstItem="gDv-jx-0hH" firstAttribute="centerX" secondItem="fZK-5T-17G" secondAttribute="centerX" id="5V1-gC-BgB"/>
+                            <constraint firstItem="IeG-x9-XtE" firstAttribute="trailing" secondItem="5lS-Li-9Xj" secondAttribute="trailing" constant="8" id="GUm-j0-iw5"/>
+                            <constraint firstItem="Ws0-qL-sdk" firstAttribute="centerX" secondItem="fZK-5T-17G" secondAttribute="centerX" id="auX-tD-6vA"/>
+                            <constraint firstItem="Ws0-qL-sdk" firstAttribute="top" secondItem="5lS-Li-9Xj" secondAttribute="bottom" constant="8" id="daM-Qb-yIo"/>
+                            <constraint firstItem="gDv-jx-0hH" firstAttribute="top" secondItem="Ws0-qL-sdk" secondAttribute="bottom" constant="8" id="ekT-9e-gqc"/>
+                            <constraint firstItem="Z3q-7r-luQ" firstAttribute="top" secondItem="gDv-jx-0hH" secondAttribute="bottom" constant="8" id="hKC-mV-pUv"/>
+                            <constraint firstItem="Z3q-7r-luQ" firstAttribute="centerX" secondItem="fZK-5T-17G" secondAttribute="centerX" id="jSR-X2-Dwf"/>
+                            <constraint firstItem="5lS-Li-9Xj" firstAttribute="leading" secondItem="IeG-x9-XtE" secondAttribute="leading" constant="8" id="mYB-z0-WIj"/>
+                        </constraints>
+                        <connections>
+                            <outletCollection property="gestureRecognizers" destination="0sv-aG-qoM" appends="YES" id="dsD-4Q-9jz"/>
+                        </connections>
+                    </view>
+                    <tabBarItem key="tabBarItem" title="Temperature" image="thermometer.sun" catalog="system" id="IMG-7N-3Jc"/>
+                    <connections>
+                        <outlet property="tempLabel" destination="Z3q-7r-luQ" id="seo-cu-pdZ"/>
+                        <outlet property="tempTextField" destination="5lS-Li-9Xj" id="pr7-0e-pBH"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="zsn-DD-iyQ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <tapGestureRecognizer id="0sv-aG-qoM">
+                    <connections>
+                        <action selector="dismissKeyboard:" destination="5fs-aP-MS4" id="ic6-4J-W02"/>
+                    </connections>
+                </tapGestureRecognizer>
+            </objects>
+            <point key="canvasLocation" x="1963" y="-642"/>
+        </scene>
+        <!--Currency-->
+        <scene sceneID="1yt-bZ-rmF">
+            <objects>
+                <viewController id="sFG-Dx-r8S" customClass="CurrencyViewController" customModule="Converter" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Ezh-0b-Ded">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="???" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zH8-LM-9Rh">
+                                <rect key="frame" x="177.66666666666666" y="230.66666666666666" width="37.666666666666657" height="29.999999999999972"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Value" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="QiP-zL-6Wc">
+                                <rect key="frame" x="8" y="67" width="377" height="69.666666666666686"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="50"/>
+                                <textInputTraits key="textInputTraits" autocorrectionType="no" spellCheckingType="no" keyboardType="decimalPad"/>
+                                <connections>
+                                    <outlet property="delegate" destination="sFG-Dx-r8S" id="hvE-bK-DMT"/>
+                                </connections>
+                            </textField>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0jO-gw-fJY">
+                                <rect key="frame" x="105.66666666666669" y="144.66666666666666" width="182" height="35"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Convert CAD to USD"/>
+                                <connections>
+                                    <action selector="cadToUsd" destination="sFG-Dx-r8S" eventType="touchUpInside" id="m7G-2n-VXi"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CZS-G5-loV">
+                                <rect key="frame" x="105.66666666666669" y="187.66666666666666" width="182" height="35"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Convert USD to CAD"/>
+                                <connections>
+                                    <action selector="usdToCad" destination="sFG-Dx-r8S" eventType="touchUpInside" id="twm-q7-bws"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="hQo-Ul-jAi"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="CZS-G5-loV" firstAttribute="top" secondItem="0jO-gw-fJY" secondAttribute="bottom" constant="8" id="0Xe-C4-Amd"/>
+                            <constraint firstItem="0jO-gw-fJY" firstAttribute="centerX" secondItem="Ezh-0b-Ded" secondAttribute="centerX" id="D3T-gR-qlR"/>
+                            <constraint firstItem="QiP-zL-6Wc" firstAttribute="leading" secondItem="hQo-Ul-jAi" secondAttribute="leading" constant="8" id="YXM-IH-TmG"/>
+                            <constraint firstItem="zH8-LM-9Rh" firstAttribute="top" secondItem="CZS-G5-loV" secondAttribute="bottom" constant="8" id="Zq7-w5-via"/>
+                            <constraint firstItem="zH8-LM-9Rh" firstAttribute="centerX" secondItem="Ezh-0b-Ded" secondAttribute="centerX" id="f7w-4A-e3x"/>
+                            <constraint firstItem="0jO-gw-fJY" firstAttribute="top" secondItem="QiP-zL-6Wc" secondAttribute="bottom" constant="8" id="oie-Uh-uBY"/>
+                            <constraint firstItem="hQo-Ul-jAi" firstAttribute="trailing" secondItem="QiP-zL-6Wc" secondAttribute="trailing" constant="8" id="rFM-fX-Hfc"/>
+                            <constraint firstItem="QiP-zL-6Wc" firstAttribute="top" secondItem="hQo-Ul-jAi" secondAttribute="top" constant="8" id="x3H-dk-cFV"/>
+                            <constraint firstItem="CZS-G5-loV" firstAttribute="centerX" secondItem="Ezh-0b-Ded" secondAttribute="centerX" id="yfL-Uc-2TY"/>
+                        </constraints>
+                        <connections>
+                            <outletCollection property="gestureRecognizers" destination="p6a-L9-cPA" appends="YES" id="hTT-Oi-GFj"/>
+                        </connections>
+                    </view>
+                    <tabBarItem key="tabBarItem" title="Currency" image="dollarsign" catalog="system" id="thl-Nn-GfQ"/>
+                    <connections>
+                        <outlet property="currTextField" destination="QiP-zL-6Wc" id="KZR-Wa-nYb"/>
+                        <outlet property="currencyLabel" destination="zH8-LM-9Rh" id="VIN-n5-NiP"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="6u3-p2-e1U" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <tapGestureRecognizer id="p6a-L9-cPA">
+                    <connections>
+                        <action selector="dismissKeyboard:" destination="sFG-Dx-r8S" id="mKG-j0-V9b"/>
+                        <outlet property="delegate" destination="sFG-Dx-r8S" id="5WY-YE-hii"/>
+                    </connections>
+                </tapGestureRecognizer>
+            </objects>
+            <point key="canvasLocation" x="1963" y="65"/>
+        </scene>
+        <!--Distance-->
+        <scene sceneID="KxY-WS-47d">
+            <objects>
+                <viewController id="Am5-Rj-ayd" customClass="DistanceViewController" customModule="Converter" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="4cC-za-Aqv">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Value" textAlignment="center" adjustsFontSizeToFit="NO" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="IXQ-w1-LWf">
+                                <rect key="frame" x="8" y="67" width="377" height="70"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="50"/>
+                                <textInputTraits key="textInputTraits" autocorrectionType="no" spellCheckingType="no" keyboardType="decimalPad"/>
+                                <connections>
+                                    <outlet property="delegate" destination="Am5-Rj-ayd" id="393-aG-Yrb"/>
+                                </connections>
+                            </textField>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="???" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9vh-h9-ZrN">
+                                <rect key="frame" x="177.66666666666666" y="231" width="37.666666666666657" height="30"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Gqt-G0-755">
+                                <rect key="frame" x="79.666666666666686" y="145" width="234" height="35"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Convert Kilometers to Miles"/>
+                                <connections>
+                                    <action selector="kilToMiles" destination="Am5-Rj-ayd" eventType="touchUpInside" id="zOc-M4-hmC"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wPQ-7d-Lwj">
+                                <rect key="frame" x="79.666666666666686" y="188" width="234" height="35"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Convert Miles to Kilometers"/>
+                                <connections>
+                                    <action selector="milesToKil" destination="Am5-Rj-ayd" eventType="touchUpInside" id="ZBH-aJ-cmS"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="2dE-Oy-tTz"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <gestureRecognizers/>
+                        <constraints>
+                            <constraint firstItem="9vh-h9-ZrN" firstAttribute="centerX" secondItem="4cC-za-Aqv" secondAttribute="centerX" id="NCH-d8-PEO"/>
+                            <constraint firstItem="Gqt-G0-755" firstAttribute="top" secondItem="IXQ-w1-LWf" secondAttribute="bottom" constant="8" id="ODR-dS-sot"/>
+                            <constraint firstItem="IXQ-w1-LWf" firstAttribute="top" secondItem="2dE-Oy-tTz" secondAttribute="top" constant="8" id="QIf-tM-lwp"/>
+                            <constraint firstItem="IXQ-w1-LWf" firstAttribute="leading" secondItem="2dE-Oy-tTz" secondAttribute="leading" constant="148" id="Qfq-S2-tNi"/>
+                            <constraint firstItem="wPQ-7d-Lwj" firstAttribute="top" secondItem="Gqt-G0-755" secondAttribute="bottom" constant="8" id="VdO-yR-4Jb"/>
+                            <constraint firstItem="IXQ-w1-LWf" firstAttribute="leading" secondItem="2dE-Oy-tTz" secondAttribute="leading" constant="8" id="ar5-wn-1QA"/>
+                            <constraint firstItem="IXQ-w1-LWf" firstAttribute="top" secondItem="2dE-Oy-tTz" secondAttribute="top" constant="8" id="dKI-Zl-nyV"/>
+                            <constraint firstItem="wPQ-7d-Lwj" firstAttribute="centerX" secondItem="4cC-za-Aqv" secondAttribute="centerX" id="gi6-rc-Z0v"/>
+                            <constraint firstItem="2dE-Oy-tTz" firstAttribute="trailing" secondItem="IXQ-w1-LWf" secondAttribute="trailing" constant="148" id="hh5-N9-dD7"/>
+                            <constraint firstItem="Gqt-G0-755" firstAttribute="centerX" secondItem="4cC-za-Aqv" secondAttribute="centerX" id="tqu-xg-k72"/>
+                            <constraint firstItem="2dE-Oy-tTz" firstAttribute="trailing" secondItem="IXQ-w1-LWf" secondAttribute="trailing" constant="8" id="yZX-4f-dAS"/>
+                            <constraint firstItem="9vh-h9-ZrN" firstAttribute="top" secondItem="wPQ-7d-Lwj" secondAttribute="bottom" constant="8" id="yeZ-Fj-TBR"/>
+                        </constraints>
+                        <connections>
+                            <outletCollection property="gestureRecognizers" destination="amK-aj-2eq" appends="YES" id="A0W-fr-nt9"/>
+                        </connections>
+                    </view>
+                    <tabBarItem key="tabBarItem" title="Distance" image="bicycle" catalog="system" id="kaa-aD-pj2"/>
+                    <connections>
+                        <outlet property="distanceLabel" destination="9vh-h9-ZrN" id="sbe-5i-lea"/>
+                        <outlet property="textField" destination="IXQ-w1-LWf" id="oMI-Ty-guG"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Iw5-M7-8DP" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <tapGestureRecognizer id="amK-aj-2eq">
+                    <connections>
+                        <action selector="dismissKeyboard:" destination="Am5-Rj-ayd" id="1hQ-lc-yAp"/>
+                    </connections>
+                </tapGestureRecognizer>
+            </objects>
+            <point key="canvasLocation" x="1962.5954198473282" y="-1332.3943661971832"/>
+        </scene>
+        <!--Tab Bar Controller-->
+        <scene sceneID="TOD-ld-NU4">
+            <objects>
+                <tabBarController automaticallyAdjustsScrollViewInsets="NO" id="3Ha-Wu-Sve" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="Ahg-7k-imC">
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" red="0.96078431372549022" green="0.95686274509803915" blue="0.94509803921568625" alpha="1" colorSpace="calibratedRGB"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="5fs-aP-MS4" kind="relationship" relationship="viewControllers" id="9dD-bq-GBz"/>
+                        <segue destination="sFG-Dx-r8S" kind="relationship" relationship="viewControllers" id="VhB-o1-iNb"/>
+                        <segue destination="Am5-Rj-ayd" kind="relationship" relationship="viewControllers" id="Sr4-BF-aNJ"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nBY-14-mvN" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="211" y="-515"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="bicycle" catalog="system" width="128" height="78"/>
+        <image name="dollarsign" catalog="system" width="89" height="128"/>
+        <image name="thermometer.sun" catalog="system" width="102" height="128"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
