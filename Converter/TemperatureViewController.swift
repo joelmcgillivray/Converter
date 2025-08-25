@@ -1,8 +1,5 @@
 //
 //  ViewController.swift
-//  Converter
-//  I, Joel McGillivray, student number 000200660, certify that this material is my original work. No other person's work has been used without due acknowledgement and I have not made my work available to anyone else.
-//
 //  Created by Joel McGillivray on 2023-10-12.
 //
 
